@@ -1,5 +1,5 @@
 // Troque a versão a cada publicação para os celulares baixarem a nova
-const CACHE = 'meu-querido-cafe-v2';
+const CACHE = 'meu-querido-cafe-v3';
 const ARQUIVOS = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
