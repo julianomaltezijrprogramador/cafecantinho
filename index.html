@@ -713,6 +713,7 @@ function drawChar(e){const sitting=e.st==='sit'||e.st==='eat'||e.st==='hap',walk
  if(e.ty==='famoso')for(let i=0;i<3;i++){const a=T*2+i*2.1;star(bx+Math.cos(a)*16,by-50+Math.sin(a)*8,2.5+Math.sin(T*6+i),'#ffe66d')}
  if(e.k==='p'){const k=Math.abs(Math.sin(T*3));ctx.fillStyle='#ffd23f';P([[bx-5,by-68-k*3],[bx+5,by-68-k*3],[bx,by-62-k*3]],'#ffd23f',1.2)}
  if(e.k==='c')queueBub(e,bx,by,emoOf(e),fade);
+ if(e.k==='c'&&e.qi!=null&&e.st!=='out'&&e.mood!=='bravo'){const mx=PATQ*(CT[e.ty]||CT.normal).pat,f=Math.max(0,Math.min(1,e.pat/mx)),w=30,x0=bx-w/2,y0=by-70,low=f<.3,bl=low&&Math.sin(T*10)>0;ctx.globalAlpha=fade;rr(x0-1.5,y0-1.5,w+3,8,4,'#fffaf0',1.4);rr(x0,y0,Math.max(2,w*f),5,2.5,f>.6?'#4aa24a':f>.3?'#ffb703':bl?'#ff4d4d':'#e63946',0);{const hx=x0-7,hy=y0+2.5;P([[hx-3,hy-4],[hx+3,hy-4],[hx-3,hy+4],[hx+3,hy+4]],'#fffaf0',1.1)}ctx.globalAlpha=fade}
  ctx.globalAlpha=1}
 let BUBS=[],BUBHIT=[];
 function queueBub(e,bx,by,em,fade){if(e.st==='sit')BUBS.push({e,bx,by,em,fade,sit:1,w:(e.want2?26:16)*2+26,h:34,cy:by-72,cx:bx});else if(em&&['😡','😍','📸','😤'].includes(em))BUBS.push({e,bx,by,em,fade,sit:0,w:22,h:22,cy:by-62,cx:bx+10})}
@@ -1685,7 +1686,7 @@ function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(!STANDBY&&T-LA
 addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();if(document.hidden){HIDDEN_AT=Date.now();save()}else if(HIDDEN_AT&&!STANDBY){LASTIN=T;const off=Date.now()-HIDDEN_AT;HIDDEN_AT=0;if(off>120000){const g=offGold(off);if(g>0){S.coins+=g;coinPop();sfx('coin');toast(`Enquanto você esteve fora, o café rendeu ${fmtN(g)} moedas!`);save()}}}try{if(AC){document.hidden?AC.suspend():AC.resume()}}catch(e){}});
 
 $('splash').addEventListener('click',()=>{if(RESETMSG){const r=RESETMSG==='reset';RESETMSG=false;setTimeout(()=>showWelcome(r),700)}audioInit();$('splash').classList.add('hide');setTimeout(()=>{const e=$('splash');if(e)e.remove();if(S.tbBack){const v=S.tbBack;S.tbBack=0;setTimeout(()=>toast(`As mesas agora vêm com 2 cadeiras. Devolvemos ${fmtN(v)} moedas das melhorias de mesa`),OFFG>0||XMAS()?5500:600);save()}if(OFFG>0){toast(`Enquanto você esteve fora, o café rendeu ${fmtN(OFFG)} moedas!`);coinPop();sfx('coin');OFFG=0;if(XMAS())setTimeout(()=>toast('Evento de Natal! Veja a coleção natalina em Loja, Coleções'),2600)}else if(XMAS())toast('Evento de Natal! Veja a coleção natalina em Loja, Coleções')},450)});
-const APP_VER='2026.12.20-17';
+const APP_VER='2026.12.20-18';
 let INSTP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTP=e});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
