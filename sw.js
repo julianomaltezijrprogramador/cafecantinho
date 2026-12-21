@@ -1,6 +1,7 @@
-const CACHE='meu-querido-cafe-2026.12.21.07';
+const CACHE='darling-cafe-2026.12.21.11';
 const ARQUIVOS=["ritmo.js","ritmo.css","encanto.css","progresso.js","momentos.js","festa.css","festa.js","paisagens.js",
   "index.html",
+  "darling-logo.png",
   "manifest.json",
   "modelos.js",
   "gato.js",
@@ -39,7 +40,7 @@ self.addEventListener('install', e=>e.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith('meu-querido-cafe-')&&k!==CACHE)await caches.delete(k);
+ for(const k of await caches.keys())if((k.startsWith('meu-querido-cafe-')||k.startsWith('darling-cafe-'))&&k!==CACHE)await caches.delete(k);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{

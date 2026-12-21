@@ -1,4 +1,4 @@
-# Meu Querido Café • Ritmo 1
+# Darling Café • Ritmo 1
 
 Esta edição usa todos os arquivos na raiz para funcionar com o envio pelo navegador do GitHub. Extraia o ZIP em uma pasta vazia. Envie o conteúdo dessa pasta ao lado do index.html e substitua os arquivos de mesmo nome. Não precisa do vercel.json para os caminhos desta versão. Preserve o domínio para manter o acesso ao progresso local do mesmo navegador.
 

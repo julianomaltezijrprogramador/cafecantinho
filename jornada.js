@@ -119,11 +119,42 @@ function jornadaPegarTudo(){
  toast('🏆 '+prontos.length+' prêmios recebidos!'+(totalMoedas?' +'+fmtN(totalMoedas)+' moedas':'')+(baus?' · '+baus+' baú(s)':'') );
 }
 function jornadaPremio(m){return {item:'📦 '+(DEF[m.v]?.n||m.v)+' grátis (Inventário)',coins:'🪙 '+m.v+' moedas',mast:'⭐ +'+m.v+' maestria',chest:'🎁 Baú '+m.v,moto:'🛵 Melhoria grátis da moto',staff:'👩‍🍳 Melhoria de ajudante',staffge:'💼 Melhoria do gerente',manager:'💼 Gerente grátis'}[m.r]}
+// A lista de objetivos recebidos começa recolhida para priorizar as tarefas úteis.
+let jornadaConcluidasAbertas=false;
+function jornadaCartao(m){
+ const got=!!S.jornada.got[m.id],locked=S.lv<m.lv,p=jornadaValor(m),ready=jornadaPronta(m);
+ return '<div class="jorn-item '+(got?'jorn-done':ready?'jorn-ready':locked?'jorn-lock':'')+'" data-jorn-item="'+m.id+'"><div class="jorn-top"><b>Nv. '+m.lv+' · '+m.n+'</b><span>'+(got?'✓ Recebido':locked?'🔒 Nível '+m.lv:ready?'🎁 Disponível':Math.min(p,m.g)+' / '+m.g)+'</span></div><div>'+m.d+'</div>'+
+ (!got&&!ready&&!locked?'<div class="jorn-progress"><i style="width:'+Math.min(100,Math.max(0,p/m.g*100))+'%"></i></div>':'')+
+ '<small>'+jornadaPremio(m)+'</small>'+(ready?'<button class="btn" data-jornada="'+m.id+'">Resgatar prêmio</button>':'')+'</div>';
+}
 function jornadaTela(B){
  $('shT').textContent='📜 Minha Jornada';
- const done=JORNADA.filter(m=>S.jornada.got[m.id]).length;
- B.innerHTML='<div class="jorn-head"><b>'+done+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. No começo, moedas para crescer; depois, maestria e melhorias. Sem prazo para completar!</p>'+(jornadaPendentes()?'<button class="btn" data-jorn-all style="width:100%;margin:8px 0">🎁 Receber tudo ('+jornadaPendentes()+')</button>':'')+'</div>'+JORNADA.map(m=>{
-  const got=!!S.jornada.got[m.id],locked=S.lv<m.lv,p=jornadaValor(m),ready=jornadaPronta(m);
-  return '<div class="jorn-item '+(got?'jorn-done':ready?'jorn-ready':locked?'jorn-lock':'')+'"><div class="jorn-top"><b>Nv. '+m.lv+' · '+m.n+'</b><span>'+(got?'✓ Recebido':locked?'🔒 Bloqueado':Math.min(p,m.g)+' / '+m.g)+'</span></div><div>'+m.d+'</div><small>'+jornadaPremio(m)+'</small>'+(ready?'<button class="btn" data-jornada="'+m.id+'">Resgatar prêmio</button>':'')+'</div>';
- }).join('');
+ const concluidas=JORNADA.filter(m=>S.jornada.got[m.id]);
+ const prontas=JORNADA.filter(jornadaPronta);
+ const andamento=JORNADA.filter(m=>!S.jornada.got[m.id]&&!jornadaPronta(m));
+ const prox=andamento.find(m=>S.lv>=m.lv)||andamento[0];
+ let resumo='';
+ if(prox){
+  const valor=jornadaValor(prox),bloqueada=S.lv<prox.lv;
+  resumo='<div class="jorn-next"><b>🎯 Próximo objetivo</b><div>'+prox.n+'</div><small>'+prox.d+'</small>'+
+   (bloqueada?'<div class="jorn-next-meta">Libera no nível '+prox.lv+'</div>':'<div class="jorn-next-meta">'+Math.min(valor,prox.g)+' / '+prox.g+'</div><div class="jorn-progress"><i style="width:'+Math.min(100,Math.max(0,valor/prox.g*100))+'%"></i></div>')+'</div>';
+ }
+ B.innerHTML='<div class="jorn-head"><b>'+concluidas.length+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. Sem prazo para completar!</p>'+
+ (prontas.length?'<button class="btn" data-jorn-all style="width:100%;margin:8px 0">🎁 Receber tudo ('+prontas.length+')</button>':'')+'</div>'+resumo+
+ (prontas.length?'<h4 class="jorn-section">🎁 Disponíveis ('+prontas.length+')</h4>'+prontas.map(jornadaCartao).join(''):'')+
+ (andamento.length?'<h4 class="jorn-section">🎯 Em andamento ('+andamento.length+')</h4>'+andamento.map(jornadaCartao).join(''):'')+
+ (concluidas.length?'<button type="button" class="jorn-collapse" data-jorn-toggle aria-expanded="'+jornadaConcluidasAbertas+'">✓ Concluídas ('+concluidas.length+') <span>'+(jornadaConcluidasAbertas?'▲ Recolher':'▼ Mostrar')+'</span></button>'+
+ (jornadaConcluidasAbertas?concluidas.map(jornadaCartao).join(''):''):'');
+}
+
+// Rola apenas na abertura da aba; não interfere na leitura ou no resgate.
+function jornadaRolarAoPremio(){
+ const B=$('shB');
+ requestAnimationFrame(()=>{
+  if(sheet!=='jornada')return;
+  const alvo=B.querySelector('.jorn-ready')||B.querySelector('.jorn-next');
+  if(!alvo)return;
+  const topo=alvo.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop;
+  B.scrollTop=Math.max(0,topo-12);
+ });
 }

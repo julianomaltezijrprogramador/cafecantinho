@@ -21,3 +21,15 @@
 /* A trilha fica na barra de XP, sem cobrir a cafeteria. */
 #rotaCafe{display:none!important}
 #plv{cursor:pointer}
+
+/* Jornada: objetivos úteis primeiro, concluídos recolhidos. */
+.jorn-section{margin:17px 3px 8px;color:#76512d;font-size:14px}
+.jorn-item.jorn-ready{border:2px solid #469b42;background:#f1ffea;box-shadow:0 1px 5px #388f3626}
+.jorn-item.jorn-ready .jorn-top span{color:#2f812e;font-weight:800}
+.jorn-next{padding:12px 14px;background:#fff8e3;border:2px solid #e6cb84;border-radius:14px;margin:12px 0}
+.jorn-next>b{color:#815b24}.jorn-next>div:nth-child(2){font-weight:800;margin:5px 0}.jorn-next small{display:block;color:#7d6a50}
+.jorn-next-meta{font-size:12px;font-weight:800;text-align:right;margin-top:6px;color:#76512d}
+.jorn-progress{height:7px;border-radius:10px;overflow:hidden;background:#e9dbc2;margin:6px 0}
+.jorn-progress i{display:block;height:100%;background:#65a44a;border-radius:10px}
+.jorn-collapse{width:100%;padding:13px 12px;border:2px solid #d1bea0;background:#fff8eb;border-radius:13px;color:#76512d;font-weight:800;text-align:left;margin:15px 0 8px;cursor:pointer}
+.jorn-collapse span{float:right;font-size:12px}
