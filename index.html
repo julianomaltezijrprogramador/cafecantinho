@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- const APP_VER='2026.12.21-ritmo1' -->
+<!-- Versão verificada no jogo.js; sem recarregamento automático -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Meu Querido Café</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f5a33'/%3E%3Cpath d='M14 26h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z' fill='%23fbf3df' stroke='%234a3320' stroke-width='3'/%3E%3Cpath d='M44 30h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%234a3320' stroke-width='3'/%3E%3Cellipse cx='29' cy='27' rx='14' ry='3' fill='%235a3218'/%3E%3Cpath d='M23 18q-3-4 0-8M30 18q-3-4 0-8M37 18q-3-4 0-8' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -29,7 +29,8 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 <link rel="stylesheet" href="festa.css">
 <link rel="stylesheet" href="encanto.css">
 <link rel="stylesheet" href="ritmo.css">
-<style>.bar:not(.three):not(.five){grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.bar:not(.three):not(.five) button{font-size:11px;padding:2px 0;min-height:55px}</style></head>
+<style>.bar:not(.three):not(.five){grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.bar:not(.three):not(.five) button{font-size:11px;padding:2px 0;min-height:55px}</style><style>.inv-stack{display:inline-block;vertical-align:middle;background:#ffd23f;color:#4a3320;border:2px solid #4a3320;border-radius:999px;padding:0 7px;font-size:12px;font-weight:900;white-space:nowrap}</style>
+<style>.inv-actions{display:flex;flex-direction:column;gap:5px;min-width:112px}.inv-actions .btn{min-height:36px;padding:2px 8px;font-size:13px;white-space:nowrap}.inv-actions .b3{background:#f2ddc3;color:#68442a;border-color:#8b684d;box-shadow:0 2px 0 #8b684d}</style></head>
 <body>
 <style>
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin:0 auto;background:#9fd7f3}

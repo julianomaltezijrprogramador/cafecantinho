@@ -10,12 +10,45 @@ function guardarSelecionado(){
  for(const g of groupOf(o)){kickFrom(g);const idx=S.objs.indexOf(g);if(idx>=0)S.objs.splice(idx,1)}
  sel=null;sellArm=false;save();renderBar();hint();toast('📦 '+DEF[item.t].n+' guardado no inventário!');
 }
+// Agrupa apenas itens equivalentes: modelo, nível, skin, rotação e melhorias.
+// Mantém o índice original para que o botão Colocar retire uma única unidade.
+function gruposInventario(itens){
+ const grupos=new Map();
+ itens.forEach((it,i)=>{
+  if(!it||!DEF[it.t])return;
+  const chave=JSON.stringify([it.t,it.lv||1,it.r||0,it.sk||'',it.sp||0,it.ax??null]);
+  if(!grupos.has(chave))grupos.set(chave,{item:it,indice:i,qtd:0});
+  grupos.get(chave).qtd++;
+ });
+ return [...grupos.values()];
+}
+// Revenda opcional: 50% do preço de catálogo e dos investimentos registrados.
+function valorVendaInventario(it){
+ const d=DEF[it.t];
+ return d?Math.max(1,Math.floor(((d.p||0)+(it.sp||0))/2)):0;
+}
+function venderInventario(i){
+ const it=(S.inventory||[])[i];if(!it||!DEF[it.t])return;
+ const valor=valorVendaInventario(it),nome=DEF[it.t].n;
+ $('cfmT').textContent='Vender '+nome+'?';
+ $('cfmS').textContent='Você receberá '+fmtN(valor)+' moedas. Esta venda é definitiva e remove apenas 1 unidade do inventário.';
+ $('cfmY').textContent='Vender · '+fmtN(valor);
+ $('cfm').classList.add('on');
+ $('cfmN').onclick=()=>{$('cfm').classList.remove('on');sfx('pop')};
+ $('cfmY').onclick=()=>{
+  $('cfm').classList.remove('on');
+  if(S.inventory[i]!==it)return toast('Inventário alterado. Tente novamente.');
+  S.inventory.splice(i,1);S.coins+=valor;
+  sfx('coin');save();hud();renderSheet();toast('🪙 '+nome+' vendido por '+fmtN(valor)+' moedas!');
+ };
+}
 function mostrarInventario(B){
  $('shT').textContent='📦 Meu Inventário';
- const itens=S.inventory||[],livres=Object.entries(S.free||{}).filter(([k,n])=>n>0&&DEF[k]);
- B.innerHTML='<p class="note">Guarde mesas, fogões, fornos, geladeiras e decorações no modo edição. Eles conservam as melhorias. Toque em Colocar para reutilizar sem pagar.</p>'+
- (itens.map((it,i)=>'<div class="row"><div style="font-size:28px">'+(isTable(it)?'🪑':STATION[it.t]==='forno'?'♨️':STATION[it.t]==='gelo'?'❄️':STATION[it.t]==='fogao'?'🔥':'🪴')+'</div><div><div class="t">'+DEF[it.t].n+'</div><div class="s">Nível '+(it.lv||1)+' · Seu para sempre</div></div><button class="btn b2" data-invplace="'+i+'">Colocar</button></div>').join('')||'<p class="note">Nenhum móvel guardado ainda.</p>')+
- (livres.length?'<h4>Presentes disponíveis</h4>'+livres.map(([k,n])=>'<div class="row"><div>🎁</div><div><b>'+DEF[k].n+'</b><div class="s">'+n+' unidade(s)</div></div><button class="btn" data-buy="'+k+'">Colocar</button></div>').join(''):'');
+ const itens=S.inventory||[],grupos=gruposInventario(itens);
+ const livres=Object.entries(S.free||{}).filter(([k,n])=>n>0&&DEF[k]);
+ B.innerHTML='<p class="note">Guarde mesas, fogões, fornos, geladeiras e decorações no modo edição. Os itens conservam suas melhorias. Você pode recolocá-los sem pagar ou vender uma unidade por metade do valor.</p>'+
+ (grupos.map(({item:it,indice,qtd})=>'<div class="row"><div style="font-size:28px;text-align:center">'+(isTable(it)?'🪑':STATION[it.t]==='forno'?'♨️':STATION[it.t]==='gelo'?'❄️':STATION[it.t]==='fogao'?'🔥':'🪴')+'</div><div><div class="t">'+DEF[it.t].n+(qtd>1?' <span class="inv-stack">x'+qtd+'</span>':'')+'</div><div class="s">Nível '+(it.lv||1)+' · Seu para sempre</div></div><div class="inv-actions"><button class="btn b2" data-invplace="'+indice+'">Colocar</button><button class="btn b3" data-invsell="'+indice+'">Vender · '+fmtN(valorVendaInventario(it))+'</button></div></div>').join('')||'<p class="note">Nenhum móvel guardado ainda.</p>')+
+ (livres.length?'<h4>Presentes disponíveis</h4>'+livres.map(([k,n])=>'<div class="row"><div style="text-align:center;font-size:26px">🎁</div><div><div class="t">'+DEF[k].n+(n>1?' <span class="inv-stack">x'+n+'</span>':'')+'</div><div class="s">Disponível para colocar</div></div><button class="btn" data-buy="'+k+'">Colocar</button></div>').join(''):'');
 }
 function colocarInventario(i){
  const it=(S.inventory||[])[i];if(!it||!DEF[it.t])return;
