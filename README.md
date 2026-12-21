@@ -1,4 +1,4 @@
-# Darling Café — 2026.12.21.12
+# Darling Café — 2026.12.21.13
 
 Jogo de gerenciamento de cafeteria para navegador e instalação como PWA (Android/iPhone).
 
@@ -36,7 +36,20 @@ Depois abra `http://localhost:8000` no navegador. Evite abrir o arquivo HTML dir
 
 O identificador de salvamento `cafe-cantinho-v1` foi mantido. **Não exclua os dados do site, não mude o domínio sem planejar migração e não altere essa chave**: usuários do mesmo domínio/navegador continuarão com seus cafés, níveis, objetos, baús e inventário. Alterações de estilo não reiniciam o jogo.
 
-Esta versão não inclui conta online nem sincronização Supabase; o progresso continua armazenado localmente.
+## Conta online (Supabase) — novo na 2026.12.21.13
+
+Arquivos novos: `nuvem.js`, `nuvem.css` e `supabase.sql`. O botão 👥 na coluna da esquerda abre **Amigos e ranking**.
+
+- Entrada sem senha: o jogador digita o e-mail e recebe um código de 6 números.
+- O café é salvo na nuvem a cada minuto e ao fechar o jogo. Em outro aparelho, basta entrar com o mesmo e-mail.
+- Ranking dos 50 melhores cafés por nível, com botão para visitar.
+- Amigos por código, visita ao café deles e presente de 100 moedas por amigo, uma vez por dia.
+- Sem internet ou sem conta, o jogo funciona como antes, salvando só no aparelho.
+
+Configuração (uma vez):
+1. No Supabase, abra SQL Editor, cole o conteúdo de `supabase.sql` e clique em Run.
+2. Em Authentication > Email Templates > Magic Link, troque o texto para incluir o código: `Seu código do Darling Café: {{ .Token }}`.
+3. Em `nuvem.js`, a linha `NUVEM_KEY` precisa da chave pública (anon / publishable). Nunca use a chave service_role / secret no jogo.
 
 ## Verificação
 
