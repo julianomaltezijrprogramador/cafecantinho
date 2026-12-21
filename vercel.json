@@ -1,0 +1,116 @@
+{
+  "rewrites": [
+    {
+      "source": "/artes/personagens/modelos.js",
+      "destination": "/modelos.js"
+    },
+    {
+      "source": "/artes/personagens/gato.js",
+      "destination": "/gato.js"
+    },
+    {
+      "source": "/artes/personagens/animais.js",
+      "destination": "/animais.js"
+    },
+    {
+      "source": "/artes/moveis/mesas.js",
+      "destination": "/mesas.js"
+    },
+    {
+      "source": "/artes/moveis/cadeiras.js",
+      "destination": "/cadeiras.js"
+    },
+    {
+      "source": "/artes/moveis/objetos.js",
+      "destination": "/objetos.js"
+    },
+    {
+      "source": "/artes/cozinha/equipamentos.js",
+      "destination": "/equipamentos.js"
+    },
+    {
+      "source": "/artes/receitas/pratos.js",
+      "destination": "/pratos.js"
+    },
+    {
+      "source": "/artes/ambientes/interior.js",
+      "destination": "/interior.js"
+    },
+    {
+      "source": "/artes/ambientes/exterior.js",
+      "destination": "/exterior.js"
+    },
+    {
+      "source": "/artes/ambientes/iluminacao.js",
+      "destination": "/iluminacao.js"
+    },
+    {
+      "source": "/artes/personagens/limusine.js",
+      "destination": "/limusine.js"
+    },
+    {
+      "source": "/artes/personagens/figurinos.js",
+      "destination": "/figurinos.js"
+    },
+    {
+      "source": "/js/jogo.js",
+      "destination": "/jogo.js"
+    },
+    {
+      "source": "/artes/mesas/mesa.png",
+      "destination": "/mesa.png"
+    },
+    {
+      "source": "/artes/mesas/mesa10.png",
+      "destination": "/mesa10.png"
+    },
+    {
+      "source": "/artes/mesas/mesa2.png",
+      "destination": "/mesa2.png"
+    },
+    {
+      "source": "/artes/mesas/mesa3.png",
+      "destination": "/mesa3.png"
+    },
+    {
+      "source": "/artes/mesas/mesa4.png",
+      "destination": "/mesa4.png"
+    },
+    {
+      "source": "/artes/mesas/mesa5.png",
+      "destination": "/mesa5.png"
+    },
+    {
+      "source": "/artes/mesas/mesa6.png",
+      "destination": "/mesa6.png"
+    },
+    {
+      "source": "/artes/mesas/mesa7.png",
+      "destination": "/mesa7.png"
+    },
+    {
+      "source": "/artes/mesas/mesa8.png",
+      "destination": "/mesa8.png"
+    },
+    {
+      "source": "/artes/mesas/mesa9.png",
+      "destination": "/mesa9.png"
+    },
+    {
+      "source": "/icons/apple-touch-icon.png",
+      "destination": "/apple-touch-icon.png"
+    },
+    {
+      "source": "/icons/icon-192.png",
+      "destination": "/icon-192.png"
+    },
+    {
+      "source": "/icons/icon-512.png",
+      "destination": "/icon-512.png"
+    },
+    {
+      "source": "/icons/maskable-512.png",
+      "destination": "/maskable-512.png"
+    }
+  ]
+}
