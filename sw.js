@@ -1,4 +1,4 @@
-const CACHE='meu-querido-cafe-2026.12.21.03';
+const CACHE='meu-querido-cafe-2026.12.21.05';
 const ARQUIVOS=["ritmo.js","ritmo.css","encanto.css","progresso.js","momentos.js","festa.css","festa.js","paisagens.js",
   "index.html",
   "manifest.json",

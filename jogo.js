@@ -1065,6 +1065,10 @@ function tap(sx,sy){if(edit&&!PEND){const t=tileAt(sx,sy),e=ENT();if(DOORSEL){if
  if(edit){const t=tileAt(sx,sy),ot=pickSel(objAt(t.x,t.y));if(ot){sel=ot;sellArm=false;renderBar();hint();return}if(sel&&validAt(sel,t.x,t.y)){moveSel(t.x,t.y);return}const oh=pickSel(hitObj(sx,sy));if(oh){sel=oh;sellArm=false;renderBar();hint();return}if(sel&&t.x>=B()&&t.y>=B()&&t.x<F&&t.y<F){toast('Esse lugar não pode');return}sel=null;sellArm=false;renderBar();hint();return}
  const o=hitObj(sx,sy);
  if(!o){const t=tileAt(sx,sy),c=ents.find(e=>Math.round(e.x)===t.x&&Math.round(e.y)===t.y&&e.k!=='w');if(c){const p=iso(c.x+.5,c.y+.5);if(c.k==='g'){part(p[0],p[1]-20,'heart',{life:1.2});toast('Miau!')}else if(c.k==='p'){c.cheer=T+1;part(p[0],p[1]-60,'heart',{life:1.2})}else{c.emT=T;part(p[0],p[1]-60,'heart',{life:1})}}return}
+ if(isStove(o)&&stoveState(o)==='pronto'){serve(o);return}
+ if(isStove(o)&&stoveState(o)==='estragado'){stoveTap(o);return}
+ // Toque em qualquer móvel seleciona as ações inferiores; produção fica no Cardápio.
+ if(!edit){setEdit(true);sel=pickSel(o);sellArm=false;renderBar();hint();return}
  if(isStove(o))stoveTap(o);
  else if(o.t==='balcao'){const c=o.dish&&ents.find(c=>c.k==='c'&&c.st==='sit'&&!c.wa&&c.want===o.dish);if(c)serveCust(c);else toast(o.dish?`${REC[o.dish].n}: ${o.serv} porções`:'Bancada vazia. Cozinhe algo e sirva aqui.')}
  else if(isChair(o))toast(tableOf(o)?'Lugar pronto para clientes':'Coloque a cadeira ao lado de uma mesa');
@@ -1189,7 +1193,7 @@ const SV={inv:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11l12-7 1
 function renderBar(){const b=$('bar');b.classList.remove('five','three');
  if(edit&&PEND){b.classList.remove('five');b.classList.add('three');const rt=DEF[PEND.o.t].rot;b.innerHTML=`<button data-a="cancelbuy">${SV.back}${PEND.chain?'Parar':'Cancelar'}</button><button data-a="girar" ${rt?'':'disabled'}>${SV.rot}Girar</button><button data-a="confirmbuy" class="on">${SV.ok}${PEND.fr?'Colocar':'Pagar '+fmtN(PEND.price)}</button>`;return}
  if(!edit)b.innerHTML=`<button data-a="inventario">${SV.inv}Inventário</button><button data-a="delivery">${SV.moto}Delivery<span class="badge" id="bdgD"></span></button><button data-a="loja">${SV.shop}Loja<span class="badge ${S.nb&&S.nb.loja?'on':''}">!</span></button><button data-a="cardapio">${SV.menu}Cardápio<span class="badge" id="bdg"></span></button><button data-a="visual">${SV.me}Visual</button><button data-a="melhor">${SV.up}Melhorias</button>`;
- else{const ev=sel&&isStove(sel)?evoList(sel):[],evc=ev.length?evoCost(sel,ev[0]):0,sw=sel&&(isTable(sel)||ev.length||skinOk(sel)),lv=sel?(sel.lv||1):1,uc=sel?upCost(sel):0,canUp=sel&&lv<maxLv(sel),rt=sel&&(DEF[sel.t].rot||isTable(sel));b.innerHTML=`<button data-a="guardar" ${sel?'':'disabled'}>📦 Guardar</button><button data-a="vender" class="${sellArm?'warn':''}" ${sel?'':'disabled'}>${SV.sell}${sellArm?'Ok +'+sellV(sel):'Vender'}</button><button data-a="melhorar" ${sel&&canUpg(sel)?'':'disabled'}>${SV.up}${!sel||!canUpg(sel)?'Melhorar':!canUp?'Máximo':'Nv'+(lv+1)+' · '+uc}</button><button data-a="girar" ${rt?'':'disabled'}>${SV.rot}Girar</button><button data-a="trocar" ${sw?'':'disabled'}>${SV.swap}${ev.length?'Trocar · '+fmtN(evc):'Trocar'}</button><button data-a="pronto" class="on">${SV.ok}Concluir</button>`}}
+ else{const ev=sel&&isStove(sel)?evoList(sel):[],evc=ev.length?evoCost(sel,ev[0]):0,sw=sel&&(isTable(sel)||ev.length||skinOk(sel)),lv=sel?(sel.lv||1):1,uc=sel?upCost(sel):0,canUp=sel&&lv<maxLv(sel),rt=sel&&(DEF[sel.t].rot||isTable(sel));b.innerHTML=`<button data-a="guardar" ${sel?'':'disabled'}>${SV.inv}Guardar</button><button data-a="vender" class="${sellArm?'warn':''}" ${sel?'':'disabled'}>${SV.sell}${sellArm?'Ok +'+sellV(sel):'Vender'}</button><button data-a="melhorar" ${sel&&canUpg(sel)?'':'disabled'}>${SV.up}${!sel||!canUpg(sel)?'Melhorar':!canUp?'Máximo':'Nv'+(lv+1)+' · '+uc}</button><button data-a="girar" ${rt?'':'disabled'}>${SV.rot}Girar</button><button data-a="trocar" ${sw?'':'disabled'}>${SV.swap}${ev.length?'Trocar · '+fmtN(evc):'Trocar'}</button><button data-a="pronto" class="on">${SV.ok}Concluir</button>`}}
 $('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sfx('pop');const a=b.dataset.a;
  if(a==='inventario')openSheet('inventario');else if(a==='guardar')guardarSelecionado();else if(a==='delivery'){if(dlvOwn()&&S.dlv.st==='back'){motoTap();return}openSheet('delivery')}else if(a==='cozinha')openSheet('cozinha');else if(a==='loja')openSheet('loja');else if(a==='cardapio')openSheet('cardapio');else if(a==='visual')openSheet('visual');else if(a==='melhor')openSheet('melhor');else if(a==='editar')setEdit(true);else if(a==='pronto')setEdit(false);else if(a==='confirmbuy')confirmBuy();else if(a==='cancelbuy'){const ch=PEND&&PEND.chain,nm=PEND&&DEF[PEND.o.t].n,inv=PEND&&PEND.inv;cancelBuy();setEdit(false);toast(ch?`Pronto! ${ch}x ${nm} ${inv?'colocado(s)':'comprado(s)'}`:'Operação cancelada')}else if(a==='sair'){sel=null;sellArm=false;renderBar();hint()}else if(a==='vender')sellSel();else if(a==='melhorar')openSheet('melhorar',sel);else if(a==='girar'&&sel){if(isTable(sel))rotateTable(sel);else{sel.r=sel.r?0:1;sel.hop=now();save()}}else if(a==='trocar'){if(sel&&isChair(sel)){const tb=S.objs.find(t=>t.id===sel.tb);if(tb)return openSheet('estilo',tb)}if(sel&&(isStove(sel)||sel.t==='balcao'))openSheet('evoluir',sel);else openSheet('estilo',sel)}});
 
@@ -1325,7 +1329,7 @@ $('shB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.cat){shopCat=d.cat;renderSheet()}
  else if(d.skin!=null&&sheetObj)applySkinBtn(d.skin);
  else if(d.skinbuy){const k=d.skinbuy,K=MSKIN[k];S.ownSk=S.ownSk||[];if(S.ownSk.includes(k)||S.coins<K.p||K.lv>S.lv)return;S.coins-=K.p;S.ownSk.push(k);S.stats.spent=(S.stats.spent||0)+K.p;sfx('level');toast(`Skin ${K.n} comprada! Use no modo de mover, botão Trocar`);save();hud();renderSheet()}
- else if(d.invplace!=null)colocarInventario(+d.invplace);else if(d.invsell!=null)venderInventario(+d.invsell);else if(d.buy)buy(d.buy);
+ else if(d.invplace!=null)colocarInventario(+d.invplace);else if(d.invsell!=null)venderInventario(+d.invsell);else if(d.invchest)abrirBauInventario(d.invchest);else if(d.buy)buy(d.buy);
  else if(d.style){const o=sheetObj,c=Math.max(0,DEF[d.style].p-Math.floor(DEF[o.t].p/2));if(S.coins<c)return;o.t=d.style;lembrarItens();S.objs.forEach(x=>{if(x.tb===o.id)x.t=CHAIR_OF[o.t]||x.t});S.coins-=c;const p=iso(o.x+.5,o.y+.5);boom(p[0],p[1]-20,['#ffd23f','#ff8fc0','#fff']);toast('Estilo trocado!');closeSheet();renderBar();hint();save();hud()}
  else if(d.g){S.av.g=d.g;if(d.g==='m'&&['longo','coque','rabo'].includes(S.av.hs))S.av.hs='curto';if(d.g==='f'&&['curto','espetado'].includes(S.av.hs))S.av.hs='longo';renderSheet();save()}
  else if(d.skin){S.av.skin=d.skin;renderSheet();save()}
@@ -1380,14 +1384,14 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 
 /* ================= tutorial ================= */
 const TUT=[
- {t:'Bem-vindo ao Meu Querido Café! Vamos aprender rapidinho. Toque no fogão com a seta e escolha Café coado.',w:'stove',done:()=>S.objs.some(o=>isStove(o)&&o.c)||S.objs.some(o=>o.t==='balcao'&&o.dish)},
- {t:'Isso! O relógio em cima do fogão mostra o tempo. Espere um pouquinho até ficar pronto.',w:'stove',done:()=>S.objs.some(o=>isStove(o)&&stoveState(o)==='pronto')||S.objs.some(o=>o.t==='balcao'&&o.dish)},
+ {t:'Bem-vindo ao Meu Querido Café! Vamos aprender rapidinho. Abra o Cardápio e toque em Fazer no Café coado para começar a cozinhar.',ui:'cardapio',done:()=>S.objs.some(o=>isStove(o)&&o.c)||S.objs.some(o=>o.t==='balcao'&&o.dish)},
+ {t:'Isso! O relógio em cima do fogão mostra o tempo. Espere um pouquinho até ficar pronto. Toque no móvel para abrir as opções de mover, guardar e melhorar.',w:'stove',done:()=>S.objs.some(o=>isStove(o)&&stoveState(o)==='pronto')||S.objs.some(o=>o.t==='balcao'&&o.dish)},
  {t:'Ficou pronto! Toque no fogão de novo para levar o prato até a bancada. Atenção: prato pronto estraga em 2 minutos se ficar no fogão.',w:'stove',done:()=>S.objs.some(o=>o.t==='balcao'&&o.dish)},
  {t:'Um cliente vai sentar e mostrar o pedido no balão. Quando o balão ficar verde, toque nele para servir.',w:'cust',done:()=>ents.some(e=>e.k==='c'&&(e.wa||e.st==='eat'||e.st==='hap'))},
  {t:'Muito bem! Ele come, deixa as moedas na mesa (toque nelas para pegar) e ainda dá gorjeta. Servir vários clientes seguidos faz combo e rende mais.',ok:1},
  {t:'No Cardápio você vê o estoque de cada prato, quais fogões estão livres e quem está pedindo o quê. Toque em Fazer para cozinhar.',ui:'cardapio',ok:1},
- {t:'Na Loja você compra itens. O item aparece no café e você só paga quando tocar em Pagar. A cada nível aparecem novidades.',ui:'loja',ok:1},
- {t:'Para arrumar o café: toque no botão de mover (as setas na coluna da direita), toque no item e depois no lugar para onde ele vai. Clientes sentados vão junto com a mesa.',ui:'editar',ok:1},
+ {t:'Na Loja você compra itens. Toque em qualquer móvel do salão para ver as ações de mover, guardar, melhorar ou vender. Para preparar receitas, use o Cardápio.',ui:'loja',ok:1},
+ {t:'Para arrumar o café: toque em qualquer móvel, escolha a ação na barra inferior e toque no lugar para onde quer mover. Clientes sentados vão junto com a mesa. Toque em Concluir para voltar ao salão.',ui:'editar',ok:1},
  {t:'Aqui ficam as missões do dia, o presente diário e as conquistas com prêmios. Toque nos números do topo para ver detalhes.',sel:'#misB',ok:1},
  {t:'Em Visual você escolhe seu personagem e o nome do café. Bom trabalho e bom jogo!',ui:'visual',ok:1,last:1}];
 function tutOn(){return!!S&&S.tut!=null&&S.tut<TUT.length}
@@ -1554,7 +1558,23 @@ function rollChest(k){const R=(a,b)=>Math.round(rnd(a,b)/10)*10,cf=CHCFG[k],un=O
  if(Math.random()<cf.cm){const fr=EX_C.filter(e=>!exOwn(e)||e[0]==='dec');const e=fr.length?pick(fr):null;if(e)r.push({t:'ex',e});else r.push({t:'coins',v:R(200,400)})}
  if(Math.random()<cf.fr[0]){const fr=EX_R.filter(e=>!exOwn(e));if(fr.length){const e=pick(fr),n=cf.fr[1]+Math.floor(Math.random()*(cf.fr[2]-cf.fr[1]+1));r.push({t:'frag',e,v:n})}else r.push({t:'coins',v:R(300,500)})}
  if(cf.xp)r.push({t:'xp',v:cf.xp});return r}
-function giveChest(k){const items=rollChest(k);for(const it of items){if(it.t==='coins')S.coins+=it.v;else if(it.t==='mast')addMast(it.r,it.v);else if(it.t==='ex')grantEx(it.e);else if(it.t==='frag'){const key=exKey(it.e);S.frag[key]=Math.min(5,(S.frag[key]||0)+it.v);it.tot=S.frag[key];if(S.frag[key]>=5){grantEx(it.e);it.done=1}}else if(it.t==='xp')gainXP(it.v)}
+// Baús recebidos ficam no inventário até o jogador escolher abri-los.
+function giveChest(k){
+ if(!CHESTS[k])return;
+ S.chestInventory??={};
+ S.chestInventory[k]=(S.chestInventory[k]||0)+1;
+ save();
+ if(sheet==='inventario')renderSheet();
+ toast('🎁 '+CHESTS[k].n+' guardado no Inventário!');
+}
+function abrirBauInventario(k){
+ if(!CHESTS[k]||!(S.chestInventory?.[k]>0))return;
+ S.chestInventory[k]--;
+ save();
+ closeSheet();
+ abrirBauPremio(k);
+}
+function abrirBauPremio(k){const items=rollChest(k);for(const it of items){if(it.t==='coins')S.coins+=it.v;else if(it.t==='mast')addMast(it.r,it.v);else if(it.t==='ex')grantEx(it.e);else if(it.t==='frag'){const key=exKey(it.e);S.frag[key]=Math.min(5,(S.frag[key]||0)+it.v);it.tot=S.frag[key];if(S.frag[key]>=5){grantEx(it.e);it.done=1}}else if(it.t==='xp')gainXP(it.v)}
  chestShow={k,items};S.stats.chests++;save();hud();showLoot(k,items);mission('earn',items.filter(i=>i.t==='coins').reduce((a,i)=>a+i.v,0))}
 function checkLogin(){if(!S)return;const t=dayStr();S.login=S.login||{last:'',day:0,got:''};if(S.login.last!==t){S.stats.days=(S.stats.days||0)+1;S.login.day=S.login.last===yday()?S.login.day%7+1:1;S.login.last=t;save();updMis()}if(!loginAsked&&S.login.got!==t&&!tutOn()&&!sheet){loginAsked=true;openSheet('login')}}
 
@@ -1646,7 +1666,7 @@ function loop(t){if(document.hidden){last=t;requestAnimationFrame(loop);return}c
 addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();if(document.hidden){HIDDEN_AT=Date.now();save()}else if(HIDDEN_AT&&!STANDBY){LASTIN=T;protegerCozinha(HIDDEN_AT);const off=Date.now()-HIDDEN_AT;HIDDEN_AT=0;if(off>120000){const g=offGold(off);if(g>0){S.coins+=g;coinPop();sfx('coin');toast(`Enquanto você esteve fora, o café rendeu ${fmtN(g)} moedas!`);save()}}}try{if(AC){document.hidden?AC.suspend():AC.resume()}}catch(e){}});
 
 $('splash').addEventListener('click',()=>{if(RESETMSG){const r=RESETMSG==='reset';RESETMSG=false;setTimeout(()=>showWelcome(r),700)}audioInit();$('splash').classList.add('hide');setTimeout(()=>{const e=$('splash');if(e)e.remove();if(S.tbBack){const v=S.tbBack;S.tbBack=0;setTimeout(()=>toast(`As mesas agora vêm com 2 cadeiras. Devolvemos ${fmtN(v)} moedas das melhorias de mesa`),OFFG>0||XMAS()?5500:600);save()}if(OFFG>0){toast(`Enquanto você esteve fora, o café rendeu ${fmtN(OFFG)} moedas!`);coinPop();sfx('coin');OFFG=0;if(XMAS())setTimeout(()=>toast('Evento de Natal! Veja a coleção natalina em Loja, Coleções'),2600)}else if(XMAS())toast('Evento de Natal! Veja a coleção natalina em Loja, Coleções')},450)});
-const APP_VER='2026.12.21.03';
+const APP_VER='2026.12.21.05';
 let INSTP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTP=e});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
