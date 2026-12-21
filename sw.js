@@ -1,5 +1,5 @@
-const CACHE='meu-querido-cafe-v9-encanto1';
-const ARQUIVOS=["encanto.css","progresso.js","momentos.js","festa.css","festa.js","paisagens.js",
+const CACHE='meu-querido-cafe-v10-ritmo1';
+const ARQUIVOS=["ritmo.js","ritmo.css","encanto.css","progresso.js","momentos.js","festa.css","festa.js","paisagens.js",
   "index.html",
   "manifest.json",
   "modelos.js",

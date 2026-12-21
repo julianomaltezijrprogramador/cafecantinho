@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- const APP_VER='2026.12.21-encanto1' -->
+<!-- const APP_VER='2026.12.21-ritmo1' -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Meu Querido Café</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f5a33'/%3E%3Cpath d='M14 26h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z' fill='%23fbf3df' stroke='%234a3320' stroke-width='3'/%3E%3Cpath d='M44 30h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%234a3320' stroke-width='3'/%3E%3Cellipse cx='29' cy='27' rx='14' ry='3' fill='%235a3218'/%3E%3Cpath d='M23 18q-3-4 0-8M30 18q-3-4 0-8M37 18q-3-4 0-8' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -28,6 +28,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="festa.css">
 <link rel="stylesheet" href="encanto.css">
+<link rel="stylesheet" href="ritmo.css">
 </head>
 <body>
 <style>
@@ -101,7 +102,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 #hint.on{display:block}
 </style>
 <div id="view">
-  <canvas id="cv" aria-label="Mapa da cafeteria"></canvas>
+  <canvas id="cv" aria-label="Mapa da cafeteria"></canvas><button id="rotaCafe" aria-label="Ver trilha de níveis"></button>
   <div id="hint"></div>
   <div id="achB" role="status"><span class="ic">🏆</span><div><b id="achT"></b><small id="achS"></small></div><button id="achGo">Pegar</button></div>
   <button id="trofB" aria-label="Conquistas"><svg viewBox="0 0 32 32"><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="#ffd23f" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 7H5v2a5 5 0 0 0 5 5M23 7h4v2a5 5 0 0 1-5 5" fill="none" stroke="#4a3320" stroke-width="2.2" stroke-linecap="round"/><path d="M16 19v4M11 28h10l-1.5-5h-7z" fill="#e0a800" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 9l1.2 2.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="trofN"></span></button>
@@ -243,6 +244,7 @@ h4{margin:10px 2px 6px;font-size:16px}
 <script src="paisagens.js"></script>
 <script src="progresso.js"></script>
 <script src="momentos.js"></script>
+<script src="ritmo.js"></script>
 <script src="jogo.js"></script>
 </body>
 </html>

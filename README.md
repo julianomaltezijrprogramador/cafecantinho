@@ -1,10 +1,35 @@
-# Meu Querido Café • Encanto 1
+# Meu Querido Café • Ritmo 1
 
 Esta edição usa todos os arquivos na raiz para funcionar com o envio pelo navegador do GitHub. Extraia o ZIP em uma pasta vazia. Envie o conteúdo dessa pasta ao lado do index.html e substitua os arquivos de mesmo nome. Não precisa do vercel.json para os caminhos desta versão. Preserve o domínio para manter o acesso ao progresso local do mesmo navegador.
 
+
+## Ritmo 1
+
+- O café começa com 500 moedas e ganha outras 1.000 nas boas-vindas. O presente diário é separado.
+- Toque no nível ou na faixa de XP para ver os próximos quatro níveis e abrir os baús acumulados. A cada nível, 25% rende 25 moedas, 50% reserva um baú de bronze e 75% dá 5 pontos de maestria. O prêmio de nível é 20 vezes o nível alcançado.
+- No nível 5 você recebe a moto com um pedido de 8 cafés e 10 pães de queijo. As melhorias são pagas. Os preços dos ajudantes, dos móveis e das melhorias da moto foram mantidos.
+- O bônus de sequência cresce 15% por passo até 10 passos. O valor de cada conquista fica limitado a 300 moedas. Também foram reduzidas as moedas dos baús, presentes do trenó, entregas e estrelas do crítico.
+- Entre os eventos há clientes com gorjetas de 50 ou 300 moedas, pedidos especiais com 25% a mais e um minuto de maior movimento com mais paciência. Eventos podem esperar a conclusão de outra visita.
+- A migração do Encanto mantém o nível, converte a fração de XP com arredondamento e preserva a moto existente. Não limpe os dados do site. Pratos continuam cozinhando durante a ausência e o tempo fora não conta para estragar.
+- A curva de XP, as recompensas intermediárias e a agenda ficam em ritmo.js. O estilo da trilha fica em ritmo.css. As regras de preço e a integração continuam em jogo.js.
+
+## Simulação de uma hora
+
+Médias de 10 partidas por perfil com sementes de 1 a 10. O simulador usa passos de 100 ms, prioriza pedidos, cozinha e atende, compra equipamentos e resgata prêmios. O intervalo de ação varia entre 65% e 135% da média indicada. O teste começa após as boas-vindas e o presente diário, sem tutorial ou tempo de leitura. São estimativas de um robô, não métricas de usuários.
+
+| Perfil | Intervalo médio | Moto (min:s) | Nível médio final | Saldo médio | Clientes atendidos |
+|---|---:|---:|---:|---:|---:|
+| Rápido | 2 s | 8:28 | 9,9 | 33205 | 683 |
+| Ativo | 4 s | 9:56 | 9,0 | 26230 | 575 |
+| Moderado | 6 s | 15:08 | 7,0 | 15561 | 401 |
+| Tranquilo | 8 s | 20:25 | 6,4 | 11144 | 299 |
+| Com contratações | 4 s | 9:56 | 9,0 | 16146 | 628 |
+| Fora do Natal | 4 s | 10:18 | 9,0 | 22605 | 605 |
+| Ignorando presentes do trenó | 4 s | 9:56 | 9,0 | 25121 | 589 |
+
 ## Teste
 Para rodar localmente use python -m http.server 8000 e abra http://localhost:8000.
-Na tela inicial confira a versão 2026.12.21-encanto1. No modo desenvolvedor, a aba de testes da loja permite chamar o trenó, acionar os fogos de Ano Novo e testar baús. Faça testes em um perfil separado se não quiser receber itens no seu progresso normal.
+Na tela inicial confira a versão 2026.12.21-ritmo1. No modo desenvolvedor, a aba de testes da loja permite chamar o trenó, acionar os fogos de Ano Novo e testar baús. Faça testes em um perfil separado se não quiser receber itens no seu progresso normal.
 
 ## Arte e som
 - paisagens.js contém o moinho, cachoeira, ilha, vila de montanha e bonde. exterior.js mantém o restante dos terrenos.
