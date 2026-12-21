@@ -47,15 +47,19 @@ function mostrarInventario(B){
  const itens=S.inventory||[],grupos=gruposInventario(itens);
  const livres=Object.entries(S.free||{}).filter(([k,n])=>n>0&&DEF[k]);
  B.innerHTML='<p class="note">Guarde mesas, fogões, fornos, geladeiras e decorações no modo edição. Os itens conservam suas melhorias. Você pode recolocá-los sem pagar ou vender uma unidade por metade do valor.</p>'+
- (grupos.map(({item:it,indice,qtd})=>'<div class="row"><div style="font-size:28px;text-align:center">'+(isTable(it)?'🪑':STATION[it.t]==='forno'?'♨️':STATION[it.t]==='gelo'?'❄️':STATION[it.t]==='fogao'?'🔥':'🪴')+'</div><div><div class="t">'+DEF[it.t].n+(qtd>1?' <span class="inv-stack">x'+qtd+'</span>':'')+'</div><div class="s">Nível '+(it.lv||1)+' · Seu para sempre</div></div><div class="inv-actions"><button class="btn b2" data-invplace="'+indice+'">Colocar</button><button class="btn b3" data-invsell="'+indice+'">Vender · '+fmtN(valorVendaInventario(it))+'</button></div></div>').join('')||'<p class="note">Nenhum móvel guardado ainda.</p>')+
+ (grupos.map(({item:it,indice,qtd})=>'<div class="row"><div style="font-size:28px;text-align:center">'+(isTable(it)?'🪑':STATION[it.t]==='forno'?'♨️':STATION[it.t]==='gelo'?'❄️':STATION[it.t]==='fogao'?'🔥':'🪴')+'</div><div><div class="t">'+DEF[it.t].n+(qtd>1?' <span class="inv-stack">x'+qtd+'</span>':'')+'</div><div class="s">Nível '+(it.lv||1)+' · Seu para sempre</div></div><div class="inv-actions"><button class="btn b2" data-invplace="'+indice+'">Colocar</button><button class="btn inv-sell" data-invsell="'+indice+'">Vender · '+fmtN(valorVendaInventario(it))+'</button></div></div>').join('')||'<p class="note">Nenhum móvel guardado ainda.</p>')+
  (livres.length?'<h4>Presentes disponíveis</h4>'+livres.map(([k,n])=>'<div class="row"><div style="text-align:center;font-size:26px">🎁</div><div><div class="t">'+DEF[k].n+(n>1?' <span class="inv-stack">x'+n+'</span>':'')+'</div><div class="s">Disponível para colocar</div></div><button class="btn" data-buy="'+k+'">Colocar</button></div>').join(''):'');
 }
-function colocarInventario(i){
+function proximoInventarioIgual(it){
+ const chave=x=>JSON.stringify([x.t,x.lv||1,x.r||0,x.sk||'',x.sp||0,x.ax??null]);
+ return (S.inventory||[]).findIndex(x=>x&&chave(x)===chave(it));
+}
+function colocarInventario(i,chain=0){
  const it=(S.inventory||[])[i];if(!it||!DEF[it.t])return;
  const pos=freeTile(DEF[it.t].k==='mesa'?'pair':false);
  if(!pos)return toast('Sem espaço para colocar. Amplie o café ou guarde outro item.');
  if(PEND)cancelBuy();const o={...it,id:S.uid++,x:pos.x,y:pos.y,pend:1};delete o.c;
  S.objs.push(o);if(isTable(o)){addPair(o);S.objs.filter(c=>c.tb===o.id).forEach(c=>c.pend=1)}
- PEND={o,price:0,fr:true,inv:{...it},invIndex:i,chain:0};
- closeSheet();if(!edit)setEdit(true);sel=o;renderBar();hint();toast('Escolha a posição e confirme para recolocar gratuitamente.');
+ PEND={o,price:0,fr:true,inv:{...it},invIndex:i,chain};
+ closeSheet();if(!edit)setEdit(true);sel=o;renderBar();hint();toast(chain?'Coloque o próximo item ou toque em Parar.':'Escolha a posição e confirme para recolocar gratuitamente.');
 }

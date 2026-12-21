@@ -104,11 +104,25 @@ function jornadaPegar(id){
  S.jornada.got[id]=1; // marca antes de conceder, inclusive para baús
  jornadaPremiar(m);sfx('level');toast('🏆 Jornada: '+m.n+' concluída!');save();hud();renderSheet();
 }
+function jornadaPegarTudo(){
+ const prontos=JORNADA.filter(jornadaPronta);
+ if(!prontos.length)return toast('Nenhuma recompensa disponível para resgatar.');
+ // Marcar antes de pagar impede resgates repetidos, inclusive quando há XP em baús.
+ for(const m of prontos)S.jornada.got[m.id]=1;
+ let totalMoedas=0,baus=0;
+ for(const m of prontos){
+  if(m.r==='coins')totalMoedas+=m.v;
+  if(m.r==='chest')baus++;
+  jornadaPremiar(m);
+ }
+ sfx('level');save();hud();renderSheet();
+ toast('🏆 '+prontos.length+' prêmios recebidos!'+(totalMoedas?' +'+fmtN(totalMoedas)+' moedas':'')+(baus?' · '+baus+' baú(s)':'') );
+}
 function jornadaPremio(m){return {item:'📦 '+(DEF[m.v]?.n||m.v)+' grátis (Inventário)',coins:'🪙 '+m.v+' moedas',mast:'⭐ +'+m.v+' maestria',chest:'🎁 Baú '+m.v,moto:'🛵 Melhoria grátis da moto',staff:'👩‍🍳 Melhoria de ajudante',staffge:'💼 Melhoria do gerente',manager:'💼 Gerente grátis'}[m.r]}
 function jornadaTela(B){
  $('shT').textContent='📜 Minha Jornada';
  const done=JORNADA.filter(m=>S.jornada.got[m.id]).length;
- B.innerHTML='<div class="jorn-head"><b>'+done+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. No começo, moedas para crescer; depois, maestria e melhorias. Sem prazo para completar!</p></div>'+JORNADA.map(m=>{
+ B.innerHTML='<div class="jorn-head"><b>'+done+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. No começo, moedas para crescer; depois, maestria e melhorias. Sem prazo para completar!</p>'+(jornadaPendentes()?'<button class="btn" data-jorn-all style="width:100%;margin:8px 0">🎁 Receber tudo ('+jornadaPendentes()+')</button>':'')+'</div>'+JORNADA.map(m=>{
   const got=!!S.jornada.got[m.id],locked=S.lv<m.lv,p=jornadaValor(m),ready=jornadaPronta(m);
   return '<div class="jorn-item '+(got?'jorn-done':ready?'jorn-ready':locked?'jorn-lock':'')+'"><div class="jorn-top"><b>Nv. '+m.lv+' · '+m.n+'</b><span>'+(got?'✓ Recebido':locked?'🔒 Bloqueado':Math.min(p,m.g)+' / '+m.g)+'</span></div><div>'+m.d+'</div><small>'+jornadaPremio(m)+'</small>'+(ready?'<button class="btn" data-jornada="'+m.id+'">Resgatar prêmio</button>':'')+'</div>';
  }).join('');
