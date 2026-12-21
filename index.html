@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 <link rel="stylesheet" href="festa.css">
 <link rel="stylesheet" href="encanto.css">
 <link rel="stylesheet" href="ritmo.css">
-</head>
+<style>.bar:not(.three):not(.five){grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.bar:not(.three):not(.five) button{font-size:11px;padding:2px 0;min-height:55px}</style></head>
 <body>
 <style>
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin:0 auto;background:#9fd7f3}
@@ -247,6 +247,7 @@ h4{margin:10px 2px 6px;font-size:16px}
 <script src="momentos.js"></script>
 <script src="ritmo.js"></script>
 <script src="jornada.js"></script>
+<script src="inventario.js"></script>
 <script src="jogo.js"></script>
 </body>
 </html>

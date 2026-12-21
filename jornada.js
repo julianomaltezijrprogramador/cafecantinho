@@ -4,9 +4,12 @@ const JORNADA=[
  [1,'Primeiro cafezinho','Prepare 1 receita','cooked',1,'coins',250],
  [1,'Primeiro sorriso','Atenda 1 cliente','served',1,'coins',300],
  [2,'Casa cheia','Atenda 10 clientes','served',10,'coins',400],
+ [2,'Meu primeiro forno','Alcance o nível 2','lv',2,'item','forno'],
  [2,'Primeiros investimentos','Invista 150 moedas','spent',150,'coins',450],
+ [3,'Hora de gelar','Alcance o nível 3','lv',3,'item','geladeira'],
  [3,'Mão na massa','Prepare 15 receitas','cooked',15,'coins',500],
  [3,'Clientes felizes','Atenda 25 clientes','served',25,'coins',450],
+ [4,'Mais lugares','Alcance o nível 4','lv',4,'item','mesa'],
  [4,'Café movimentado','Atenda 40 clientes','served',40,'coins',550],
  [4,'Uma conquista por vez','Complete 1 missão diária','mis',1,'coins',400],
  [5,'Nas ruas!','Alcance o nível 5','lv',5,'coins',750],
@@ -21,20 +24,24 @@ const JORNADA=[
  [9,'Equipe eficiente','Evolua um funcionário ao nível 2','staff2',1,'coins',700],
  [10,'Um novo capítulo','Alcance o nível 10','lv',10,'manager',1],
  [10,'Gestão profissional','Tenha o gerente contratado','manager',1,'coins',900],
+ [11,'Nova cozinha','Alcance o nível 11','lv',11,'item','forno2'],
  [11,'Estrada afora','Conclua 20 entregas','deliv',20,'moto',1],
  [12,'Receitas memoráveis','Consiga 4 estrelas de maestria','stars',4,'mast',30],
  [13,'Equipe em evolução','Evolua um funcionário ao nível 3','staff3',1,'staff',1],
  [14,'Crescimento do café','Invista 10000 moedas','spent',10000,'chest','prata'],
+ [15,'Refrigeração profissional','Alcance o nível 15','lv',15,'item','geladeira2'],
  [15,'Casa de respeito','Alcance o nível 15','lv',15,'chest','ouro'],
  [16,'Salão movimentado','Atenda 1500 clientes','served',1500,'coins',1500],
  [17,'Entregador experiente','Conclua 80 entregas','deliv',80,'moto',1],
  [18,'Crítica gastronômica','Agrade 3 críticos','crit',3,'chest','ouro'],
  [19,'Equipe dos sonhos','Faça 500 tarefas com funcionários','staffJ',500,'staff',1],
+ [20,'Um salão elegante','Alcance o nível 20','lv',20,'item','mesa4'],
  [20,'Grande cafeteria','Alcance o nível 20','lv',20,'chest','ouro'],
  [21,'Sabores inesquecíveis','Consiga 10 estrelas de maestria','stars',10,'mast',50],
  [22,'Café famoso','Atenda 3500 clientes','served',3500,'chest','ouro'],
  [23,'Reconhecimento','Agrade 6 críticos','crit',6,'chest','diamante'],
  [24,'Gerente veterano','Evolua o gerente ao nível 10','manager10',1,'staffge',1],
+ [25,'Cozinha de mestre','Alcance o nível 25','lv',25,'item','fogao3'],
  [25,'Lenda da cafeteria','Alcance o nível 25','lv',25,'chest','diamante']
 ].map(([lv,n,d,k,g,r,v],i)=>({id:'j'+i,lv,n,d,k,g,r,v}));
 function jornadaInit(){
@@ -76,6 +83,7 @@ function jornadaPendentes(){return JORNADA.filter(jornadaPronta).length}
 function jornadaPremiar(m){
  switch(m.r){
   case 'coins':S.coins+=m.v;coinPop();break;
+  case 'item':S.free[m.v]=(S.free[m.v]||0)+1;break;
   case 'mast':{
    const r=Object.keys(REC).filter(k=>REC[k].lv<=S.lv&&recOk(k)).sort((a,b)=>((S.mast[a]||0)-(S.mast[b]||0)))[0]||'cafe';
    addMast(r,m.v);break;
@@ -96,7 +104,7 @@ function jornadaPegar(id){
  S.jornada.got[id]=1; // marca antes de conceder, inclusive para baús
  jornadaPremiar(m);sfx('level');toast('🏆 Jornada: '+m.n+' concluída!');save();hud();renderSheet();
 }
-function jornadaPremio(m){return {coins:'🪙 '+m.v+' moedas',mast:'⭐ +'+m.v+' maestria',chest:'🎁 Baú '+m.v,moto:'🛵 Melhoria grátis da moto',staff:'👩‍🍳 Melhoria de ajudante',staffge:'💼 Melhoria do gerente',manager:'💼 Gerente grátis'}[m.r]}
+function jornadaPremio(m){return {item:'📦 '+(DEF[m.v]?.n||m.v)+' grátis (Inventário)',coins:'🪙 '+m.v+' moedas',mast:'⭐ +'+m.v+' maestria',chest:'🎁 Baú '+m.v,moto:'🛵 Melhoria grátis da moto',staff:'👩‍🍳 Melhoria de ajudante',staffge:'💼 Melhoria do gerente',manager:'💼 Gerente grátis'}[m.r]}
 function jornadaTela(B){
  $('shT').textContent='📜 Minha Jornada';
  const done=JORNADA.filter(m=>S.jornada.got[m.id]).length;
