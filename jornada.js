@@ -1,0 +1,107 @@
+// Minha Jornada: objetivos permanentes, independentes das missões diárias.
+// Cada etapa é resgatável uma única vez e os contadores são acumulativos.
+const JORNADA=[
+ [1,'Primeiro cafezinho','Prepare 1 receita','cooked',1,'coins',250],
+ [1,'Primeiro sorriso','Atenda 1 cliente','served',1,'coins',300],
+ [2,'Casa cheia','Atenda 10 clientes','served',10,'coins',400],
+ [2,'Primeiros investimentos','Invista 150 moedas','spent',150,'coins',450],
+ [3,'Mão na massa','Prepare 15 receitas','cooked',15,'coins',500],
+ [3,'Clientes felizes','Atenda 25 clientes','served',25,'coins',450],
+ [4,'Café movimentado','Atenda 40 clientes','served',40,'coins',550],
+ [4,'Uma conquista por vez','Complete 1 missão diária','mis',1,'coins',400],
+ [5,'Nas ruas!','Alcance o nível 5','lv',5,'coins',750],
+ [5,'Primeira entrega','Conclua 1 entrega','deliv',1,'coins',600],
+ [6,'O segredo do sabor','Prepare 25 cafés','cafe',25,'mast',12],
+ [6,'Primeiros pedidos','Conclua 3 entregas','deliv',3,'coins',450],
+ [7,'Receita especial','Consiga 1 estrela de maestria','stars',1,'coins',600],
+ [7,'Um novo ajudante','Contrate um funcionário','hire',1,'chest','bronze'],
+ [8,'Mais experiência','Prepare 80 receitas','cooked',80,'mast',20],
+ [8,'Clientes fiéis','Atenda 120 clientes','served',120,'coins',700],
+ [9,'Mestre dos sabores','Consiga 2 estrelas de maestria','stars',2,'chest','prata'],
+ [9,'Equipe eficiente','Evolua um funcionário ao nível 2','staff2',1,'coins',700],
+ [10,'Um novo capítulo','Alcance o nível 10','lv',10,'manager',1],
+ [10,'Gestão profissional','Tenha o gerente contratado','manager',1,'coins',900],
+ [11,'Estrada afora','Conclua 20 entregas','deliv',20,'moto',1],
+ [12,'Receitas memoráveis','Consiga 4 estrelas de maestria','stars',4,'mast',30],
+ [13,'Equipe em evolução','Evolua um funcionário ao nível 3','staff3',1,'staff',1],
+ [14,'Crescimento do café','Invista 10000 moedas','spent',10000,'chest','prata'],
+ [15,'Casa de respeito','Alcance o nível 15','lv',15,'chest','ouro'],
+ [16,'Salão movimentado','Atenda 1500 clientes','served',1500,'coins',1500],
+ [17,'Entregador experiente','Conclua 80 entregas','deliv',80,'moto',1],
+ [18,'Crítica gastronômica','Agrade 3 críticos','crit',3,'chest','ouro'],
+ [19,'Equipe dos sonhos','Faça 500 tarefas com funcionários','staffJ',500,'staff',1],
+ [20,'Grande cafeteria','Alcance o nível 20','lv',20,'chest','ouro'],
+ [21,'Sabores inesquecíveis','Consiga 10 estrelas de maestria','stars',10,'mast',50],
+ [22,'Café famoso','Atenda 3500 clientes','served',3500,'chest','ouro'],
+ [23,'Reconhecimento','Agrade 6 críticos','crit',6,'chest','diamante'],
+ [24,'Gerente veterano','Evolua o gerente ao nível 10','manager10',1,'staffge',1],
+ [25,'Lenda da cafeteria','Alcance o nível 25','lv',25,'chest','diamante']
+].map(([lv,n,d,k,g,r,v],i)=>({id:'j'+i,lv,n,d,k,g,r,v}));
+function jornadaInit(){
+ S.jornada??={got:{}};
+ // Gerente é um desbloqueio do nível 10, mesmo se o jogador ainda não abrir a jornada.
+ jornadaGerente();
+}
+function jornadaGerente(){
+ if(!S||S.lv<10)return;
+ S.jornada??={got:{}};
+ if(S.jornada.gerenteEntregue)return;
+ if(!(S.staff.ge>0)){
+  S.staff.ge=1;
+  S.jornada.gerenteEntregue=true;
+  S.jornada.gerenteNovo=true;
+ }else{
+  // Quem já pagou pela contratação recebe uma compensação uma única vez.
+  S.coins+=STAFF.ge.cost[0];
+  S.jornada.gerenteEntregue=true;
+  S.jornada.gerenteCompensado=true;
+ }
+ save();
+}
+function jornadaValor(m){
+ const st=S.stats||{};
+ switch(m.k){
+  case 'lv':return S.lv;
+  case 'stars':return Object.keys(REC).reduce((n,r)=>n+stars(r),0);
+  case 'hire':return Object.values(S.staff).filter(v=>v>0).length;
+  case 'staff2':return Object.values(S.staff).some(v=>v>=2)?1:0;
+  case 'staff3':return Object.values(S.staff).some(v=>v>=3)?1:0;
+  case 'manager':return S.staff.ge>0?1:0;
+  case 'manager10':return S.staff.ge>=10?1:0;
+  default:return st[m.k]||0;
+ }
+}
+function jornadaPronta(m){return S.lv>=m.lv&&!S.jornada.got[m.id]&&jornadaValor(m)>=m.g}
+function jornadaPendentes(){return JORNADA.filter(jornadaPronta).length}
+function jornadaPremiar(m){
+ switch(m.r){
+  case 'coins':S.coins+=m.v;coinPop();break;
+  case 'mast':{
+   const r=Object.keys(REC).filter(k=>REC[k].lv<=S.lv&&recOk(k)).sort((a,b)=>((S.mast[a]||0)-(S.mast[b]||0)))[0]||'cafe';
+   addMast(r,m.v);break;
+  }
+  case 'chest':giveChest(m.v);break;
+  case 'moto':if(S.dlv&&S.dlv.own&&S.dlv.lv<MOTO_UP.length)S.dlv.lv++;else S.coins+=350;break;
+  case 'staff':{
+   const k=['wt','ck','ba','ge','en'].filter(k=>S.staff[k]>0&&S.staff[k]<STAFF_MAX).sort((a,b)=>S.staff[a]-S.staff[b])[0];
+   if(k)S.staff[k]++;else S.coins+=500;break;
+  }
+  case 'staffge':if(S.staff.ge>0&&S.staff.ge<STAFF_MAX)S.staff.ge++;else S.coins+=500;break;
+  case 'manager':jornadaGerente();break;
+ }
+}
+function jornadaPegar(id){
+ const m=JORNADA.find(m=>m.id===id);
+ if(!m||!jornadaPronta(m))return;
+ S.jornada.got[id]=1; // marca antes de conceder, inclusive para baús
+ jornadaPremiar(m);sfx('level');toast('🏆 Jornada: '+m.n+' concluída!');save();hud();renderSheet();
+}
+function jornadaPremio(m){return {coins:'🪙 '+m.v+' moedas',mast:'⭐ +'+m.v+' maestria',chest:'🎁 Baú '+m.v,moto:'🛵 Melhoria grátis da moto',staff:'👩‍🍳 Melhoria de ajudante',staffge:'💼 Melhoria do gerente',manager:'💼 Gerente grátis'}[m.r]}
+function jornadaTela(B){
+ $('shT').textContent='📜 Minha Jornada';
+ const done=JORNADA.filter(m=>S.jornada.got[m.id]).length;
+ B.innerHTML='<div class="jorn-head"><b>'+done+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. No começo, moedas para crescer; depois, maestria e melhorias. Sem prazo para completar!</p></div>'+JORNADA.map(m=>{
+  const got=!!S.jornada.got[m.id],locked=S.lv<m.lv,p=jornadaValor(m),ready=jornadaPronta(m);
+  return '<div class="jorn-item '+(got?'jorn-done':ready?'jorn-ready':locked?'jorn-lock':'')+'"><div class="jorn-top"><b>Nv. '+m.lv+' · '+m.n+'</b><span>'+(got?'✓ Recebido':locked?'🔒 Bloqueado':Math.min(p,m.g)+' / '+m.g)+'</span></div><div>'+m.d+'</div><small>'+jornadaPremio(m)+'</small>'+(ready?'<button class="btn" data-jornada="'+m.id+'">Resgatar prêmio</button>':'')+'</div>';
+ }).join('');
+}

@@ -49,3 +49,13 @@ Na tela inicial confira a versão 2026.12.21-ritmo1. No modo desenvolvedor, a ab
 ## Manutenção
 
 progresso.js concentra coleção, vantagens e faixas de nível. momentos.js contém as vinhetas, gestos, efeitos de ambiente e detalhes das fachadas. encanto.css contém o álbum e os efeitos de prêmios. O salvamento continua em cafe-cantinho-v1 no navegador. Não há serviço social ou conta online.
+
+## Minha Jornada • níveis 1 a 25
+
+- Novo botão 📜 no mapa: 35 objetivos permanentes, com resgate individual e progresso acumulado.
+- Níveis 1–5: recompensas altas em moedas para financiar o início. Níveis 6–10: moedas, maestria e baús.
+- Nível 10: gerente nível 1 automático, sem custo. Se já estava contratado, a contratação é compensada uma vez. Melhorias seguintes continuam pagas.
+- Níveis 11–25: missões de atendimento, entregas, maestria, equipe e crítica com melhorias grátis, baús e moedas pontuais.
+- Conquistas comuns seguem com prêmios únicos por etapa, mas agora têm teto de 1.500 moedas e crescimento controlado, sem exponencial.
+- As missões diárias/semanais continuam separadas. Progresso é salvo na mesma chave; não apague dados do site.
+- Versão: 2026.12.21-jornada1. Testes sintáticos realizados; testar no navegador antes de publicar.

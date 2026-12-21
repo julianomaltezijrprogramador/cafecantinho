@@ -105,7 +105,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
   <canvas id="cv" aria-label="Mapa da cafeteria"></canvas><button id="rotaCafe" aria-label="Ver trilha de níveis"></button>
   <div id="hint"></div>
   <div id="achB" role="status"><span class="ic">🏆</span><div><b id="achT"></b><small id="achS"></small></div><button id="achGo">Pegar</button></div>
-  <button id="trofB" aria-label="Conquistas"><svg viewBox="0 0 32 32"><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="#ffd23f" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 7H5v2a5 5 0 0 0 5 5M23 7h4v2a5 5 0 0 1-5 5" fill="none" stroke="#4a3320" stroke-width="2.2" stroke-linecap="round"/><path d="M16 19v4M11 28h10l-1.5-5h-7z" fill="#e0a800" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 9l1.2 2.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="trofN"></span></button>
+  <button id="jornB" title="Minha Jornada" aria-label="Minha Jornada">📜<span class="jorn-badge" id="jornN"></span></button>
+   <button id="trofB" aria-label="Conquistas"><svg viewBox="0 0 32 32"><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="#ffd23f" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 7H5v2a5 5 0 0 0 5 5M23 7h4v2a5 5 0 0 1-5 5" fill="none" stroke="#4a3320" stroke-width="2.2" stroke-linecap="round"/><path d="M16 19v4M11 28h10l-1.5-5h-7z" fill="#e0a800" stroke="#4a3320" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 9l1.2 2.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span class="badge" id="trofN"></span></button>
   <button id="misB" aria-label="Missões"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="24" rx="3" fill="#fbfbf8" stroke="#4a3320" stroke-width="2.2"/><rect x="11" y="2" width="10" height="6" rx="2" fill="#ffd23f" stroke="#4a3320" stroke-width="2"/><path d="M10 14l2 2 4-4M10 22l2 2 4-4M19 15h4M19 23h4" fill="none" stroke="#4a3320" stroke-width="2" stroke-linecap="round"/></svg><span class="badge" id="misN"></span></button>
   <div id="tut" role="status"><p id="tutT"></p><div class="tb"><span id="tutN"></span><button id="tutSkip">Pular tutorial</button><button id="tutOk" class="ok">Entendi</button></div></div>
   <div class="zoom" id="zoomCol">
@@ -245,6 +246,7 @@ h4{margin:10px 2px 6px;font-size:16px}
 <script src="progresso.js"></script>
 <script src="momentos.js"></script>
 <script src="ritmo.js"></script>
+<script src="jornada.js"></script>
 <script src="jogo.js"></script>
 </body>
 </html>

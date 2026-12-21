@@ -14,3 +14,6 @@
 #lvup.estreia .lvc{background:linear-gradient(#ffe3a0,#fff8e9 42%);box-shadow:0 0 40px #ffc24c}
 #lvup.estreia .lvi:first-child{background:#fff2c3;border:2px solid #de8a34;border-radius:14px}
 @media(max-height:440px){#rotaCafe{top:auto;bottom:76px}}
+/* Minha Jornada */
+.jorn-head{padding:12px;border-radius:14px;background:#fff2cf;margin-bottom:12px}.jorn-head p{margin:5px 0 0;font-size:13px}.jorn-item{background:#fffaf0;border:2px solid #cbb89d;border-radius:14px;padding:10px;margin:7px 0;display:grid;gap:5px}.jorn-item.jorn-ready{border-color:#4aa24a;background:#f1ffea}.jorn-item.jorn-done{opacity:.7}.jorn-item.jorn-lock{opacity:.6}.jorn-top{display:flex;gap:8px;justify-content:space-between}.jorn-top span{font-size:12px;white-space:nowrap}.jorn-item small{color:#79502b}.jorn-item button{justify-self:start}
+#jornB{position:absolute;left:8px;bottom:calc(218px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;background:#fff3d5;border:2.5px solid #4a3320;border-radius:16px;box-shadow:0 3px 0 #4a3320;font-size:28px;cursor:pointer}#jornB .jorn-badge{position:absolute;right:-7px;top:-8px;border-radius:99px;background:#e0603a;color:white;font:800 12px sans-serif;padding:3px 6px;display:none}
