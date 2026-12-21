@@ -1,6 +1,17 @@
-# Darling Café — 2026.12.21.13
+# Darling Café — 2026.12.21.41
 
 Jogo de gerenciamento de cafeteria para navegador e instalação como PWA (Android/iPhone).
+
+## Otimização de imagens — 2026.12.21.40
+
+- Telas de carregamento: imagens originais PNG 1254×1254 substituídas por WebP 384×384 com boa nitidez para o tamanho exibido.
+- Moedor de café: GIF animado convertido para WebP animado (8 quadros, 120 ms cada).
+- Logotipo convertido para WebP com transparência e boa qualidade.
+- Texturas de mesas convertidas para WebP sem perda **quando menores**; `mesas.js` atualizado para carregar o formato certo.
+- Referências no `index.html`, `sw.js` e scripts atualizadas. Cache do PWA incrementado para a versão nova.
+- Mantidos em PNG os ícones para instalação de PWA/Android/iOS; não foi alterada a chave do progresso local ou a conexão Supabase.
+
+**Para aproveitar a redução também no repositório:** ao enviar o ZIP para o GitHub, exclua os arquivos antigos que foram substituídos (se o GitHub não os apagar automaticamente): `loading-*.png`, `loading-grinder.gif`, `darling-logo.png` e `mesa*.png`. Os novos `.webp` já estão incluídos. **Não apague** `icon-192.png`, `icon-512.png`, `maskable-512.png` ou `apple-touch-icon.png`.
 
 ## O que mudou nesta versão
 
@@ -40,7 +51,7 @@ O identificador de salvamento `cafe-cantinho-v1` foi mantido. **Não exclua os d
 
 Arquivos novos: `nuvem.js`, `nuvem.css` e `supabase.sql`. O botão 👥 na coluna da esquerda abre **Amigos e ranking**.
 
-- Entrada sem senha: o jogador digita o e-mail e recebe um código de 6 números.
+- Login com e-mail e senha na tela (aceita também um nome simples), sem confirmação por e-mail. Usuário sem @ vira internamente usuario@jogador.darlingcafe.app. As senhas ficam no Supabase Auth, nunca nas tabelas do jogo.
 - O café é salvo na nuvem a cada minuto e ao fechar o jogo. Em outro aparelho, basta entrar com o mesmo e-mail.
 - Ranking dos 50 melhores cafés por nível, com botão para visitar.
 - Amigos por código, visita ao café deles e presente de 100 moedas por amigo, uma vez por dia.
@@ -54,3 +65,26 @@ Configuração (uma vez):
 ## Verificação
 
 Verificados: sintaxe dos JavaScript, manifesto JSON, nomes dos arquivos usados no HTML, integridade do ZIP e interações básicas (abertura, salão, inventário e Cardápio) em prévia móvel 360/390px via Chromium. É importante validar o comportamento do PWA publicado no Android e no iPhone.
+
+## Interface nova — 2026.12.21.14
+
+Arquivos novos: `interface.js` e `interface.css`.
+- Barra de baixo na paleta da marca (creme, café, rosa e sálvia), com ícones ilustrados e nome embaixo; o botão da aba aberta fica destacado.
+- Coluna da direita com botões redondos: Missões, Presente, Conquistas e Menu.
+- O Menu (três barrinhas coloridas) abre uma aba com Amigos, Ranking, Jornada, Arrumar e Ajustes.
+
+## King's Café — 2026.12.21.16
+
+Café modelo aberto a todos: o botão 👑 Visitar, na tela Amigos e ranking, funciona até sem login. No banco, o perfil com `destaque = true` é o café modelo.
+
+## Atualização automática — 2026.12.21.35
+
+- `version.json` diz qual é a versão publicada. O jogo confere a cada 90 segundos e sempre que volta para a tela; se mudou, salva e recarrega sozinho (espera você sair do modo edição, de uma visita ou de um campo de texto).
+- Os arquivos no `index.html` levam `?v=versão`, então o navegador sempre baixa os novos.
+- `vercel.json` pede para o navegador sempre conferir os arquivos com o servidor.
+- Toda versão nova precisa trocar o número em: `jogo.js` (APP_VER), `sw.js` (CACHE), `version.json` e os `?v=` do `index.html`.
+
+### Correção 2026.12.21.40
+- Moedas agora são arredondadas para unidades inteiras e formatadas com separador de milhar no HUD.
+- Salvos locais antigos e sincronização com o Supabase normalizam resíduos decimais do saldo.
+- Nenhuma chave de save, conta, inventário ou outra mecânica foi alterada.

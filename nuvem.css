@@ -26,3 +26,43 @@
 #nvVis span{font-size:13px;color:#7a5a48}
 #nvVis button{min-height:46px;padding:0 14px;border-radius:14px;border:2.5px solid #3c6732;background:linear-gradient(#83aa64,#5c8e42);color:#fff;font:inherit;font-weight:800;font-size:15px}
 body.visitando #bar,body.visitando #zoomCol,body.visitando #misB,body.visitando #trofB,body.visitando #jornB,body.visitando #socB,body.visitando #achB,body.visitando #tip,body.visitando #hint,body.visitando #rotaCafe,body.visitando #tut{display:none!important}
+.nvTabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 10px;border:2.5px solid #794738;border-radius:14px;overflow:hidden}
+.nvTabs button{min-height:42px;border:0;background:#fff3e6;font:inherit;font-weight:800;font-size:15px;color:#8a5a48;cursor:pointer}
+.nvTabs button.on{background:linear-gradient(#f7a9bd,#e7829c);color:#fff;text-shadow:0 1px #a24a62}
+.nvG{display:grid;gap:9px}
+.nvG input{min-height:48px;border-radius:14px;border:2.5px solid #794738;background:#fffaf0;padding:0 12px;font:inherit;font-size:16px;color:#4a3320;min-width:0;width:100%;box-sizing:border-box}
+.nvG input:focus{outline:3px solid #f6b9c8}
+.nvPw{position:relative}
+.nvPw input{padding-right:52px}
+.nvOlho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;opacity:.75}
+.nvBig{width:100%;min-height:50px!important;font-size:17px!important}
+.nvRei{background:linear-gradient(135deg,#fff6e6,#f9e0c7)!important;border-color:#c6905a!important;box-shadow:0 3px 0 #c6905a!important}
+.nvRei .t{color:#8b5545}
+.nvTag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#738B72;color:#fff;font-size:11px;vertical-align:2px}
+.nvAmz{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#fbe1e2,#E8A4A7);border:2px solid #8B5545}
+
+.nvFoto{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2.5px solid #8B5545;background:#F5E6D3;display:grid;place-items:center;font-size:24px;flex:none}
+.nvFoto img{width:100%;height:100%;object-fit:cover;display:block}
+.nvPosF{position:relative;display:inline-block;width:44px;height:44px}
+.nvPosF img,.nvPosF .pfVazio{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.5px solid #8B5545;display:block}
+.nvPosF em{position:absolute;right:-4px;bottom:-4px;background:#8B5545;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 6px}
+#nvVis .nvFoto{width:44px;height:44px}
+body.visitando .hud .pill,body.visitando .hud .logo{visibility:hidden!important}
+#nvVis{flex-wrap:wrap}
+#nvVis>div{flex:1 1 140px}
+#nvVisAc{min-height:46px;padding:0 12px;border-radius:14px;border:2.5px solid #8B5545;background:#f6e6d6;color:#8B5545;font:inherit;font-weight:800;font-size:14px}
+#nvVisAc.rosa{background:linear-gradient(#e8a4a7,#c97f85);border-color:#a8676a;color:#fff;text-shadow:0 1px 0 #8f5559;box-shadow:0 3px 0 #a8676a}
+#nvVisAc:disabled{opacity:.7}
+#nvVis #nvVisAc,#nvVis #nvVolta{flex:1 1 40%}
+
+#nvBoas{position:fixed;inset:0;z-index:400;display:none;place-items:center;background:rgba(60,35,25,.5)}
+#nvBoas.on{display:grid}
+#nvBoas .bx{width:min(90vw,360px);background:linear-gradient(#fbf3e8,#F5E6D3);border:3px solid #8B5545;border-radius:24px;box-shadow:0 6px 0 #8B5545;padding:16px 18px 14px;text-align:center;animation:pop .3s}
+.nvBoasLogo{width:170px;max-width:60%;margin:-4px auto 2px;display:block}
+#nvBoas h3{margin:2px 0 8px;font-size:21px;color:#8B5545}
+#nvBoas ul{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:grid;gap:6px;font-size:14.5px;color:#6b4a3e;font-weight:700}
+#nvBoas li{background:#fffaf3;border:2px solid #ead6bf;border-radius:12px;padding:7px 10px}
+#nvBoas button{width:100%;min-height:50px;border-radius:15px;border:2.5px solid #8B5545;font:inherit;font-weight:800;font-size:16px;margin-top:8px;background:#fffaf3;color:#8B5545;cursor:pointer}
+#nvBoas button.ok{background:linear-gradient(#e8a4a7,#c97f85);border-color:#a8676a;color:#fff;text-shadow:0 1px 0 #8f5559;box-shadow:0 3px 0 #a8676a}
+#nvBoas p{margin:10px 0 0;font-size:12.5px;color:#8a6a58;line-height:1.4}
+body.nvBoasOn #lvup{visibility:hidden!important;pointer-events:none!important}

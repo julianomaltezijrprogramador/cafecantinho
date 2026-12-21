@@ -44,6 +44,14 @@ const JORNADA=[
  [25,'Cozinha de mestre','Alcance o nível 25','lv',25,'item','fogao3'],
  [25,'Lenda da cafeteria','Alcance o nível 25','lv',25,'chest','diamante']
 ].map(([lv,n,d,k,g,r,v],i)=>({id:'j'+i,lv,n,d,k,g,r,v}));
+// Bancadas de prêmio: ids próprios para não mudar o progresso já salvo
+[[2,'Mais um balcão','Atenda 15 clientes','served',15,'item','balcao'],
+ [6,'Balcão de apoio','Prepare 40 receitas','cooked',40,'item','balcao'],
+ [12,'Linha de serviço','Alcance o nível 12','lv',12,'item','balcao'],
+ [18,'Serviço rápido','Atenda 800 clientes','served',800,'item','balcao'],
+ [24,'Balcão de mestre','Conclua 50 entregas','deliv',50,'item','balcao']
+].forEach(([lv,n,d,k,g,r,v],i)=>JORNADA.push({id:'jb'+i,lv,n,d,k,g,r,v}));
+JORNADA.sort((a,b)=>a.lv-b.lv);
 function jornadaInit(){
  S.jornada??={got:{}};
  // Gerente é um desbloqueio do nível 10, mesmo se o jogador ainda não abrir a jornada.
@@ -140,7 +148,7 @@ function jornadaTela(B){
    (bloqueada?'<div class="jorn-next-meta">Libera no nível '+prox.lv+'</div>':'<div class="jorn-next-meta">'+Math.min(valor,prox.g)+' / '+prox.g+'</div><div class="jorn-progress"><i style="width:'+Math.min(100,Math.max(0,valor/prox.g*100))+'%"></i></div>')+'</div>';
  }
  B.innerHTML='<div class="jorn-head"><b>'+concluidas.length+' / '+JORNADA.length+' objetivos concluídos</b><p>Missões únicas até o nível 25. Sem prazo para completar!</p>'+
- (prontas.length?'<button class="btn" data-jorn-all style="width:100%;margin:8px 0">🎁 Receber tudo ('+prontas.length+')</button>':'')+'</div>'+resumo+
+ (prontas.length?'<div class="row cur jorn-all"><div style="font-size:30px;text-align:center">🎁</div><div><div class="t">Pegar tudo</div><div class="s">'+prontas.length+' prêmio'+(prontas.length>1?'s':'')+' da Jornada</div></div><button class="btn" data-jorn-all>Pegar tudo</button></div>':'')+'</div>'+resumo+
  (prontas.length?'<h4 class="jorn-section">🎁 Disponíveis ('+prontas.length+')</h4>'+prontas.map(jornadaCartao).join(''):'')+
  (andamento.length?'<h4 class="jorn-section">🎯 Em andamento ('+andamento.length+')</h4>'+andamento.map(jornadaCartao).join(''):'')+
  (concluidas.length?'<button type="button" class="jorn-collapse" data-jorn-toggle aria-expanded="'+jornadaConcluidasAbertas+'">✓ Concluídas ('+concluidas.length+') <span>'+(jornadaConcluidasAbertas?'▲ Recolher':'▼ Mostrar')+'</span></button>'+
@@ -148,13 +156,4 @@ function jornadaTela(B){
 }
 
 // Rola apenas na abertura da aba; não interfere na leitura ou no resgate.
-function jornadaRolarAoPremio(){
- const B=$('shB');
- requestAnimationFrame(()=>{
-  if(sheet!=='jornada')return;
-  const alvo=B.querySelector('.jorn-ready')||B.querySelector('.jorn-next');
-  if(!alvo)return;
-  const topo=alvo.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop;
-  B.scrollTop=Math.max(0,topo-12);
- });
-}
+function jornadaRolarAoPremio(){const B=$('shB');if(B)B.scrollTop=0}
